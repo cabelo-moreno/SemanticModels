@@ -1,0 +1,20 @@
+name: Validate Tabular Editor Script
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-model:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Instalar Tabular Editor (se não estiver no agente)
+        run: choco install tabulareditor
+
+      - name: Rodar script do Tabular Editor
+        run: |
+          TabularEditor.exe "./Modelos/MeuModelo.bim" -S "./scripts/validacao.cs"
